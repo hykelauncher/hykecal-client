@@ -1,0 +1,53 @@
+{
+  "name": "hykecal-client",
+  "version": "0.1.0",
+  "description": "Typed client for the HykeCal booking API — list event types, fetch available slots, create and cancel bookings, and manage availability from any Node.js or browser project.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hykelauncher/hykecal-client.git"
+  },
+  "homepage": "https://github.com/hykelauncher/hykecal-client#readme",
+  "bugs": {
+    "url": "https://github.com/hykelauncher/hykecal-client/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "keywords": [
+    "hykecal",
+    "booking",
+    "scheduling",
+    "calendar",
+    "api-client"
+  ],
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
