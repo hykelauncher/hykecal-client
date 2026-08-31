@@ -1,6 +1,6 @@
 {
   "name": "hykecal-client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed client for the HykeCal booking API — list event types, fetch available slots, create and cancel bookings, and manage availability from any Node.js or browser project.",
   "license": "MIT",
   "repository": {

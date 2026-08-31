@@ -81,6 +81,11 @@ try {
   if (err instanceof HykeCalApiError && err.status === 409) {
     // that slot's gone — refetch and show a different one
   }
+  if (err instanceof HykeCalApiError && err.status === 429) {
+    // rate-limited — HykeCal's public endpoints are keyless and CORS-open,
+    // so they're capped per caller IP: booking creation at 5/hour, slot
+    // lookups at 60 per 10 minutes. Back off and retry later.
+  }
 }
 ```
 
